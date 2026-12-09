@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linear Algebra in Biology &amp; Healthcare</title>
+  <style>
+    /* ==========================================================================
+       Clinical Minimalist Design System — Pure CSS, Zero External Dependencies
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 20px 60px;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header p {
+      margin: 5px 0 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* Two-Part Grouped Navigation */
+    .nav-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-wrapper { grid-template-columns: 1fr; }
+    }
+
+    .nav-part {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-part-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-part-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .nav-tabs { grid-template-columns: 1fr; }
+    }
+
+    .step-tab {
+      border: 1px solid transparent;
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 9px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .step-tab:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .step-tab.active-p1 {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: var(--teal-border);
+    }
+
+    .step-tab.active-p2 {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border-color: var(--blue-border);
+    }
+
+    /* Step Panels */
+    .step-panel {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .step-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Intuition Banner */
+    .intuition-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intuition-banner.part2 { border-left-color: var(--blue); }
+
+    .intuition-banner h2 {
+      margin: 0 0 3px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .intuition-banner p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Layout Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dim-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid var(--blue-border);
+    }
+
+    .dim-badge.teal {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: var(--teal-border);
+    }
+
+    /* Mode Switcher (Segmented Control) */
+    .mode-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover { color: var(--text-primary); }
+
+    .mode-btn.active {
+      background: var(--bg-card);
+      color: var(--blue-dark);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sub-pane { display: none; }
+    .sub-pane.active { display: block; }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--bg-subtle); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn-teal:hover:not(:disabled) { background: var(--teal-dark); }
+
+    .btn-blue {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+    .btn-blue:hover:not(:disabled) { background: var(--blue-dark); }
+
+    .btn-rose {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+    .btn-rose:hover:not(:disabled) { background: #ffe4e6; }
+
+    /* Sliders */
+    .slider-group { margin-bottom: 13px; }
+    .slider-group:last-of-type { margin-bottom: 0; }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+    }
+    .slider-label { font-weight: 600; color: var(--text-primary); }
+    .slider-val { font-family: var(--font-mono); font-weight: 700; color: var(--teal-dark); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
+       Matrix Brackets & Tables
+       ========================================================================== */
+    .matrix-scroll { overflow-x: auto; padding: 4px 0; }
+
+    .matrix-eq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .op-sym {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      padding: 0 2px;
+    }
+
+    .matrix-box {
+      display: inline-block;
+      border-left: 2.5px solid var(--text-primary);
+      border-right: 2.5px solid var(--text-primary);
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: var(--bg-page);
+    }
+
+    .m-table {
+      border-collapse: separate;
+      border-spacing: 4px;
+      margin: 0 auto;
+    }
+
+    .m-table th, .m-table td {
+      padding: 6px 10px;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .m-table th {
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+    }
+
+    .m-table th.clickable {
+      cursor: pointer;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      user-select: none;
+    }
+
+    .m-table th.clickable:hover { background: #ccfbf1; }
+    .m-table th.clickable.selected {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .m-table td {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      min-width: 48px;
+    }
+
+    .m-table td.hl-teal {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .m-table td.hl-blue {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue-dark);
+    }
+
+    .m-table td.delta-good {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .m-table td.delta-bad {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .m-table td.delta-neutral {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Step 1 Specific
+       ========================================================================== */
+    .clinical-note {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .note-hl {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .vector-bracket {
+      border-left: 2.5px solid var(--text-primary);
+      border-right: 2.5px solid var(--text-primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--bg-page);
+      flex: 1;
+      max-width: 390px;
+    }
+
+    .vector-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 74px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .vector-row:last-child { border-bottom: none; }
+    .vec-num { font-family: var(--font-mono); font-size: 1.02rem; font-weight: 700; text-align: right; }
+    .vec-idx { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 3px; }
+    .bar-track { width: 100%; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+    .vec-tag { font-size: 0.7rem; font-weight: 700; text-align: right; text-transform: uppercase; }
+
+    .alert-box {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      border: 1px solid var(--rose-border);
+      background: var(--rose-soft);
+      color: #9f1239;
+      display: none;
+    }
+    .alert-box.show { display: block; }
+
+    /* Info / Inspector Boxes */
+    .info-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      font-size: 0.87rem;
+    }
+
+    .info-box.blue {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .info-box h4 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      color: var(--teal-dark);
+    }
+
+    .info-box.blue h4 { color: var(--blue-dark); }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       8x8 Pixel Grids (Steps 3, 4A-ii, 5A)
+       ========================================================================== */
+    .px-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 2px;
+      background: #334155;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .px-cell {
+      border-radius: 2px;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .px-cell.active-cell {
+      outline: 2px solid var(--blue);
+      outline-offset: -1px;
+      z-index: 2;
+    }
+
+    .num-grid-8 {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 3px;
+      padding: 7px;
+      border-left: 2.5px solid var(--text-primary);
+      border-right: 2.5px solid var(--text-primary);
+      border-radius: 8px;
+      background: var(--bg-page);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .num-cell-8 {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 5px 1px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .num-cell-8.active-cell {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .mask-cell-1 {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue-dark);
+    }
+
+    .mask-cell-0 {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .inspector-bar {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       Step 6 Specific (Triage, Multi-Risk, Similarity)
+       ========================================================================== */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      flex: 1 1 150px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .preset-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .preset-btn.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue-dark);
+    }
+
+    .status-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .tag-stable { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .tag-monitor { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .tag-priority { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .formula-box {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .sim-cell {
+      cursor: pointer;
+      font-weight: 700 !important;
+    }
+
+    .sim-cell.selected {
+      outline: 2.5px solid var(--text-primary);
+      outline-offset: -1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Linear Algebra in Biology &amp; Healthcare</h1>
+      <p>From organizing clinical vitals into vectors &amp; matrices to processing entire wards in one step.</p>
+    </header>
+
+    <!-- Two-Part Grouped Navigation -->
+    <nav class="nav-wrapper" aria-label="Course Modules">
+      <!-- Part 1 -->
+      <div class="nav-part">
+        <div class="nav-part-label">
+          <span class="nav-part-dot" style="background:var(--teal);"></span>
+          Part 1: Data Representation
+        </div>
+        <div class="nav-tabs" role="tablist">
+          <button class="step-tab active-p1" data-step="0" role="tab">1. Vectors</button>
+          <button class="step-tab" data-step="1" role="tab">2. Matrices</button>
+          <button class="step-tab" data-step="2" role="tab">3. Scans as Matrices</button>
+        </div>
+      </div>
+
+      <!-- Part 2 -->
+      <div class="nav-part">
+        <div class="nav-part-label">
+          <span class="nav-part-dot" style="background:var(--blue);"></span>
+          Part 2: Matrix Operations (Data Processing)
+        </div>
+        <div class="nav-tabs" role="tablist">
+          <button class="step-tab" data-step="3" role="tab">4. Change &amp; Scaling</button>
+          <button class="step-tab" data-step="4" role="tab">5. Masking &amp; Transpose</button>
+          <button class="step-tab" data-step="5" role="tab">6. Matrix Multiply</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ========================================================================
+         STEP 1: Vectors
+         ======================================================================== -->
+    <section class="step-panel active" id="step-0">
+      <div class="intuition-banner">
+        <h2>1. Vectors (One Patient = One Ordered List)</h2>
+        <p>A vector bundles a patient's vitals into fixed slots so computers can read them reliably—without fixed order, the numbers lose their clinical meaning.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Unstructured Clinical Note</div>
+          <div class="clinical-note" id="s1-note"></div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Heart Rate</span>
+              <span class="slider-val" id="s1-hr-v">78 bpm</span>
+            </div>
+            <input type="range" id="s1-hr" min="50" max="140" step="1" value="78" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Systolic Blood Pressure</span>
+              <span class="slider-val" id="s1-bp-v">122 mmHg</span>
+            </div>
+            <input type="range" id="s1-bp" min="90" max="190" step="1" value="122" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Temperature</span>
+              <span class="slider-val" id="s1-tp-v">36.8 &deg;C</span>
+            </div>
+            <input type="range" id="s1-tp" min="35.5" max="40.5" step="0.1" value="36.8" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Oxygen Saturation (SpO<sub>2</sub>)</span>
+              <span class="slider-val" id="s1-ox-v">98 %</span>
+            </div>
+            <input type="range" id="s1-ox" min="85" max="100" step="1" value="98" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Ordered Column Vector <strong>x</strong></span>
+            <span class="dim-badge teal">4 &times; 1</span>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:center; gap:12px;">
+            <span class="op-sym" style="color:var(--teal-dark);">x =</span>
+            <div class="vector-bracket" id="s1-vec"></div>
+          </div>
+
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn btn-rose" id="s1-shuffle">Shuffle Order</button>
+            <button class="btn" id="s1-reset" disabled>Reset Order</button>
+          </div>
+
+          <div class="alert-box" id="s1-alert"></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" disabled>&larr; Previous</button>
+        <button class="btn btn-teal" data-goto="1">Next: 2. Matrices &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         STEP 2: Matrices
+         ======================================================================== -->
+    <section class="step-panel" id="step-1">
+      <div class="intuition-banner">
+        <h2>2. Matrices (Many Patients = Stacked Vectors)</h2>
+        <p>Stacking patient vectors into a 2D table lets you inspect one patient horizontally (a row) or compare one vital across the whole ward vertically (a column).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Ward Matrix <strong>A</strong> (Click any Row or Column header)</span>
+          <span class="dim-badge teal" id="s2-dim">3 &times; 4</span>
+        </div>
+
+        <div class="btn-row" style="margin-top:0; margin-bottom:14px;">
+          <button class="btn btn-teal" id="s2-add">+ Add Patient</button>
+          <button class="btn" id="s2-reset">Reset to 3</button>
+        </div>
+
+        <div class="matrix-scroll">
+          <div class="matrix-eq">
+            <span class="op-sym" style="color:var(--teal-dark);">A =</span>
+            <div class="matrix-box">
+              <table class="m-table" id="s2-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box" id="s2-slice"></div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" data-goto="0">&larr; Previous</button>
+        <button class="btn btn-teal" data-goto="2">Next: 3. Scans as Matrices &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         STEP 3: Scans as Matrices
+         ======================================================================== -->
+    <section class="step-panel" id="step-2">
+      <div class="intuition-banner">
+        <h2>3. Scans as Matrices (Pixels Are Just Numbers)</h2>
+        <p>To a computer, a medical X-ray or MRI slice is simply a 2D matrix of brightness values from 0 (black) to 255 (white).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Cross-Section Phantom</span>
+            <span style="font-size:0.74rem; font-weight:500;">Click pixel to toggle dense spot</span>
+          </div>
+          <div class="px-grid" id="s3-scan"></div>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn" id="s3-bright">Brighten (+30)</button>
+            <button class="btn" id="s3-dark">Darken (-30)</button>
+            <button class="btn" id="s3-invert">Invert (255 &minus; A)</button>
+            <button class="btn" id="s3-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Intensity Matrix <strong>A</strong> (0–255)</span>
+            <span class="dim-badge teal">8 &times; 8</span>
+          </div>
+          <div class="num-grid-8" id="s3-mat"></div>
+          <div class="inspector-bar" id="s3-insp">Hover any pixel or number to inspect [row, col]</div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" data-goto="1">&larr; Previous</button>
+        <button class="btn btn-blue" data-goto="3">Part 2: 4. Change &amp; Scaling &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         STEP 4: Change & Scaling (A - B, cA)
+         ======================================================================== -->
+    <section class="step-panel" id="step-3">
+      <div class="intuition-banner part2">
+        <h2>4. Change &amp; Scaling (A &minus; B, c &middot; A)</h2>
+        <p>Subtracting two matching matrices isolates exactly what changed over time, while scalar multiplication converts units across an entire dataset in one step.</p>
+      </div>
+
+      <div class="mode-switch" id="s4-modes">
+        <button class="mode-btn active" data-mode="sub">Mode A: Subtraction (A &minus; B) — Measuring Change</button>
+        <button class="mode-btn" data-mode="scale">Mode B: Scalar Multiply (c &middot; A) — Unit Conversion</button>
+      </div>
+
+      <!-- Mode A: Subtraction -->
+      <div class="sub-pane active" id="s4-pane-sub">
+        <div class="card">
+          <div class="card-title">
+            <span>Choose Subtraction Example</span>
+            <div class="btn-row" style="margin:0;">
+              <button class="btn btn-blue" id="s4-sub-ward">Ward Progress (Day 7 &minus; Day 1)</button>
+              <button class="btn" id="s4-sub-angio">Angiography (Post &minus; Pre)</button>
+            </div>
+          </div>
+
+          <!-- Sub-example (i): Ward Progress -->
+          <div id="s4-ward-view">
+            <div class="matrix-scroll">
+              <div class="matrix-eq">
+                <div>
+                  <div class="card-title" style="justify-content:center; margin-bottom:6px;">Day 7 (A)</div>
+                  <div class="matrix-box"><table class="m-table" id="s4-day7"></table></div>
+                </div>
+                <span class="op-sym">&minus;</span>
+                <div>
+                  <div class="card-title" style="justify-content:center; margin-bottom:6px;">Day 1 (B)</div>
+                  <div class="matrix-box"><table class="m-table" id="s4-day1"></table></div>
+                </div>
+                <span class="op-sym">=</span>
+                <div>
+                  <div class="card-title" style="justify-content:center; margin-bottom:6px;">Change (&Delta; = A &minus; B)</div>
+                  <div class="matrix-box"><table class="m-table" id="s4-diff"></table></div>
+                </div>
+              </div>
+            </div>
+            <div class="info-box blue">
+              <h4>Clinical Reading of &Delta;</h4>
+              <p style="margin:0;">
+                <span style="color:var(--emerald); font-weight:700;">Green cells</span> indicate clinical improvement (lower elevated HR/BP/Temp, or higher SpO<sub>2</sub>).
+                <span style="color:var(--rose); font-weight:700;">Red cells</span> flag worsening vitals that need immediate attention (notice P3's rising Temp &amp; dropping SpO<sub>2</sub>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Sub-example (ii): Angiography -->
+          <div id="s4-angio-view" style="display:none;">
+            <div class="grid-3">
+              <div>
+                <div class="card-title" style="justify-content:center;">Post-Contrast (A)</div>
+                <div class="px-grid" id="s4-angio-post"></div>
+              </div>
+              <div>
+                <div class="card-title" style="justify-content:center;">Pre-Contrast (B)</div>
+                <div class="px-grid" id="s4-angio-pre"></div>
+              </div>
+              <div>
+                <div class="card-title" style="justify-content:center;">Vessel Only (A &minus; B)</div>
+                <div class="px-grid" id="s4-angio-res"></div>
+              </div>
+            </div>
+            <div class="inspector-bar" id="s4-angio-insp">Hover any pixel across the 3 scans to see Post &minus; Pre = Vessel Signal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode B: Scalar Multiply -->
+      <div class="sub-pane" id="s4-pane-scale">
+        <div class="card">
+          <div class="card-title">
+            <span>Ward Glucose Matrix (Morning, Noon, Evening)</span>
+            <button class="btn btn-blue" id="s4-convert-btn">Multiply by c = 0.0555 (mg/dL &rarr; mmol/L)</button>
+          </div>
+
+          <div class="matrix-scroll">
+            <div class="matrix-eq">
+              <span class="op-sym" id="s4-scalar-sym">1.0 &times;</span>
+              <div>
+                <div class="card-title" style="justify-content:center; margin-bottom:6px;">Raw Glucose (mg/dL)</div>
+                <div class="matrix-box"><table class="m-table" id="s4-gluc-raw"></table></div>
+              </div>
+              <span class="op-sym">=</span>
+              <div>
+                <div class="card-title" style="justify-content:center; margin-bottom:6px;" id="s4-gluc-res-title">Result (mg/dL)</div>
+                <div class="matrix-box"><table class="m-table" id="s4-gluc-res"></table></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-box" id="s4-scale-formula">
+            Formula: Result = 1.0 &times; A &nbsp;(Click the button above to convert all 12 readings to international mmol/L units at once.)
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" data-goto="2">&larr; Previous</button>
+        <button class="btn btn-blue" data-goto="4">Next: 5. Masking &amp; Transpose &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         STEP 5: Masking & Transpose (A ⊙ M, Aᵀ)
+         ======================================================================== -->
+    <section class="step-panel" id="step-4">
+      <div class="intuition-banner part2">
+        <h2>5. Masking &amp; Transpose (A &odot; M, A<sup>T</sup>)</h2>
+        <p>Element-wise masking isolates a target region (like a tumor) by zeroing out everything else, while transpose flips rows and columns to switch viewpoints.</p>
+      </div>
+
+      <div class="mode-switch" id="s5-modes">
+        <button class="mode-btn active" data-mode="mask">Mode A: Element-wise Mask (A &odot; M) — Tumor Isolation</button>
+        <button class="mode-btn" data-mode="trans">Mode B: Transpose (A<sup>T</sup>) — Switching Viewpoints</button>
+      </div>
+
+      <!-- Mode A: Masking -->
+      <div class="sub-pane active" id="s5-pane-mask">
+        <div class="card">
+          <div class="btn-row" style="margin-top:0; margin-bottom:14px;">
+            <button class="btn btn-blue" id="s5-roi-preset">Apply Tumor ROI Mask</button>
+            <button class="btn" id="s5-roi-clear">Clear Mask (All 0s)</button>
+            <span style="font-size:0.8rem; color:var(--text-muted); align-self:center;">Or click cells in M to toggle 1 / 0</span>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <div class="card-title" style="justify-content:center;">Scan Matrix (A)</div>
+              <div class="px-grid" id="s5-scan"></div>
+            </div>
+            <div>
+              <div class="card-title" style="justify-content:center;">Binary Mask (M: 1 or 0)</div>
+              <div class="num-grid-8" id="s5-mask"></div>
+            </div>
+            <div>
+              <div class="card-title" style="justify-content:center;">Isolated ROI (A &odot; M)</div>
+              <div class="px-grid" id="s5-out"></div>
+            </div>
+          </div>
+
+          <div class="info-box blue" style="margin-top:16px;">
+            <h4>Live Region-of-Interest (ROI) Statistics</h4>
+            <div class="stat-pills">
+              <span class="stat-pill" id="s5-stat-count">Masked Pixels: 0</span>
+              <span class="stat-pill" id="s5-stat-mean">Mean ROI Intensity: 0.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode B: Transpose -->
+      <div class="sub-pane" id="s5-pane-trans">
+        <div class="card">
+          <div class="card-title">
+            <span id="s5-trans-label">Original View: Patients &times; Vitals</span>
+            <span class="dim-badge" id="s5-trans-dim">5 &times; 4</span>
+          </div>
+
+          <div class="btn-row" style="margin-top:0; margin-bottom:16px;">
+            <button class="btn btn-blue" id="s5-trans-btn">Transpose (A &rarr; A<sup>T</sup>)</button>
+          </div>
+
+          <div class="matrix-scroll">
+            <div class="matrix-eq">
+              <span class="op-sym" id="s5-trans-sym">A =</span>
+              <div class="matrix-box">
+                <table class="m-table" id="s5-trans-table"></table>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-box blue">
+            <h4>No Numbers Change — Only the Orientation</h4>
+            <p style="margin:0;">Notice how <strong>Patient P2</strong> (highlighted in blue) flips from a horizontal row into a vertical column. Transposing aligns matrix dimensions for similarity and correlation math.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" data-goto="3">&larr; Previous</button>
+        <button class="btn btn-blue" data-goto="5">Next: 6. Matrix Multiply &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         STEP 6: Matrix Multiply (Aw, AB, AAᵀ)
+         ======================================================================== -->
+    <section class="step-panel" id="step-5">
+      <div class="intuition-banner part2">
+        <h2>6. Matrix Multiply (A &middot; w, A &middot; B, A &middot; A<sup>T</sup>)</h2>
+        <p>Matrix multiplication combines rows and columns via dot products—powering batch triage scoring, multi-disease dashboards, and patient similarity matching.</p>
+      </div>
+
+      <div class="mode-switch" id="s6-modes">
+        <button class="mode-btn active" data-mode="aw">Mode A: Single Triage (A &middot; w)</button>
+        <button class="mode-btn" data-mode="ab">Mode B: Multi-Risk Dashboard (A &middot; B)</button>
+        <button class="mode-btn" data-mode="aat">Mode C: Patient Similarity (A &middot; A<sup>T</sup>)</button>
+      </div>
+
+      <!-- Mode A: Single Triage (A · w) -->
+      <div class="sub-pane active" id="s6-pane-aw">
+        <div class="card">
+          <div class="card-title">1. Select Clinical Priority Weight Vector (w)</div>
+          <div class="preset-row" id="s6-aw-presets">
+            <button class="preset-btn active" data-p="general">General Triage<small>Balanced weights across all 4 vitals</small></button>
+            <button class="preset-btn" data-p="sepsis">Sepsis Focus<small>High weight on Temp &amp; Heart Rate</small></button>
+            <button class="preset-btn" data-p="cardiac">Cardiac Focus<small>High weight on BP &amp; Heart Rate</small></button>
+          </div>
+
+          <div class="btn-row" style="margin-top:0; margin-bottom:16px;">
+            <button class="btn btn-blue" id="s6-aw-run">Screen Entire Ward (Compute A &middot; w)</button>
+          </div>
+
+          <div class="matrix-scroll">
+            <div class="matrix-eq">
+              <div>
+                <div class="card-title" style="justify-content:center; margin-bottom:6px;">Severity Matrix A (5&times;4)</div>
+                <div class="matrix-box"><table class="m-table" id="s6-aw-A"></table></div>
+              </div>
+              <span class="op-sym">&times;</span>
+              <div>
+                <div class="card-title" style="justify-content:center; margin-bottom:6px;">Weights w (4&times;1)</div>
+                <div class="matrix-box"><table class="m-table" id="s6-aw-w"></table></div>
+              </div>
+              <span class="op-sym">=</span>
+              <div>
+                <div class="card-title" style="justify-content:center; margin-bottom:6px;">Triage Score (5&times;1)</div>
+                <div class="matrix-box"><table class="m-table" id="s6-aw-out"></table></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode B: Multi-Risk Dashboard (A · B) -->
+      <div class="sub-pane" id="s6-pane-ab">
+        <div class="card">
+          <div class="card-title">
+            <span>Click or hover any cell in the 5&times;3 Risk Dashboard to inspect its dot product</span>
+            <span class="dim-badge">(5&times;4) &times; (4&times;3) = (5&times;3)</span>
+          </div>
+
+          <div class="matrix-scroll">
+            <div class="matrix-eq">
+              <div>
+                <div class="card-title" style="justify-content:center; margin-bottom:6px;">Ward A (5&times;4)</div>
+                <div class="matrix-box"><table class="m-table" id="s6-ab-A"></table></div>
+              </div>
+              <span class="op-sym">&times;</span>
+              <div>
+                <div class="card-title" style="justify-content:center; margin-bottom:6px;">Risk Weights B (4&times;3)</div>
+                <div class="matrix-box"><table class="m-table" id="s6-ab-B"></table></div>
+              </div>
+              <span class="op-sym">=</span>
+              <div>
+                <div class="card-title" style="justify-content:center; margin-bottom:6px;">Dashboard (5&times;3)</div>
+                <div class="matrix-box"><table class="m-table" id="s6-ab-C"></table></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-box" id="s6-ab-formula">
+            Hover or click any score in the 5&times;3 Dashboard to see the exact row &middot; column calculation.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode C: Patient Similarity (A · Aᵀ) -->
+      <div class="sub-pane" id="s6-pane-aat">
+        <div class="card">
+          <div class="card-title">
+            <span>Unit-Normalized Ward Matrix &times; Its Transpose = Patient Similarity (0.00 to 1.00)</span>
+            <span class="dim-badge">(5&times;4) &times; (4&times;5) = (5&times;5)</span>
+          </div>
+
+          <div class="matrix-scroll">
+            <div class="matrix-eq">
+              <div>
+                <div class="card-title" style="justify-content:center; margin-bottom:6px;">Similarity Matrix A &middot; A<sup>T</sup> (Click any cell)</div>
+                <div class="matrix-box"><table class="m-table" id="s6-aat-table"></table></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-box blue" id="s6-aat-info">
+            <h4>Click any cell (Patient i, Patient j)</h4>
+            <p style="margin:0;">Values close to <strong>1.00</strong> mean two patients share a very similar clinical pattern; values closer to <strong>0.00</strong> mean their vital profiles are quite different.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" data-goto="4">&larr; Previous</button>
+        <button class="btn btn-teal" data-goto="0">Restart from Step 1</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         Global Navigation (6 Steps across 2 Parts)
+         ====================================================================== */
+      const tabs = document.querySelectorAll('.step-tab');
+      const panels = document.querySelectorAll('.step-panel');
+
+      function goToStep(idx) {
+        tabs.forEach((t, i) => {
+          t.classList.remove('active-p1', 'active-p2');
+          if (i === idx) {
+            t.classList.add(i < 3 ? 'active-p1' : 'active-p2');
+          }
+        });
+        panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => goToStep(parseInt(t.dataset.step, 10))));
+      document.querySelectorAll('[data-goto]').forEach((b) =>
+        b.addEventListener('click', () => goToStep(parseInt(b.dataset.goto, 10)))
+      );
+
+      // Helper for Mode Switchers in Part 2
+      function wireModeSwitch(containerId, panePrefix) {
+        const btns = document.querySelectorAll(`#${containerId} .mode-btn`);
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            const mode = btn.dataset.mode;
+            document.querySelectorAll(`[id^="${panePrefix}"]`).forEach((p) => {
+              p.classList.toggle('active', p.id === `${panePrefix}${mode}`);
+            });
+          });
+        });
+      }
+      wireModeSwitch('s4-modes', 's4-pane-');
+      wireModeSwitch('s5-modes', 's5-pane-');
+      wireModeSwitch('s6-modes', 's6-pane-');
+
+      /* ======================================================================
+         Shared Clinical Ward Dataset (5 Patients × 4 Vitals: HR, BP, Temp, SpO2)
+         ====================================================================== */
+      const wardData = [
+        { id: 'P1', name: 'Healthy Adult',     raw: [72, 118, 36.8, 99], sev: [1.5, 2.0, 1.0, 0.5] },
+        { id: 'P2', name: 'Hypertensive',      raw: [92, 172, 36.9, 97], sev: [4.5, 9.0, 1.2, 1.5] },
+        { id: 'P3', name: 'Febrile / Sepsis',  raw: [122, 108, 39.4, 92], sev: [8.8, 3.0, 9.2, 6.5] },
+        { id: 'P4', name: 'Cardiac Watch',     raw: [110, 164, 37.1, 95], sev: [7.2, 8.2, 1.8, 3.0] },
+        { id: 'P5', name: 'Mild Post-Op',      raw: [86, 134, 37.6, 96], sev: [3.5, 4.2, 3.5, 2.0] }
+      ];
+      const vitalCols = ['HR', 'BP', 'Temp', 'SpO2'];
+      const vitalFull = ['Heart Rate (bpm)', 'Systolic BP (mmHg)', 'Temperature (°C)', 'Oxygen Sat (%)'];
+
+      /* ======================================================================
+         STEP 1: Vectors
+         ====================================================================== */
+      const s1Els = {
+        hr: document.getElementById('s1-hr'),
+        bp: document.getElementById('s1-bp'),
+        tp: document.getElementById('s1-tp'),
+        ox: document.getElementById('s1-ox')
+      };
+      const s1Meta = [
+        { label: 'Index 0: HR (bpm)',   min: 50,   max: 140,  isAlert: (v) => v > 110 || v < 55 },
+        { label: 'Index 1: BP (mmHg)',  min: 90,   max: 190,  isAlert: (v) => v > 145 },
+        { label: 'Index 2: Temp (°C)',  min: 35.5, max: 40.5, isAlert: (v) => v > 38.0 },
+        { label: 'Index 3: SpO2 (%)',   min: 85,   max: 100,  isAlert: (v) => v < 94 }
+      ];
+      let s1Shuffled = false;
+
+      function renderStep1() {
+        const v = [
+          parseFloat(s1Els.hr.value),
+          parseFloat(s1Els.bp.value),
+          parseFloat(s1Els.tp.value),
+          parseFloat(s1Els.ox.value)
+        ];
+        document.getElementById('s1-hr-v').textContent = `${v[0]} bpm`;
+        document.getElementById('s1-bp-v').textContent = `${v[1]} mmHg`;
+        document.getElementById('s1-tp-v').textContent = `${v[2].toFixed(1)} °C`;
+        document.getElementById('s1-ox-v').textContent = `${v[3]} %`;
+
+        document.getElementById('s1-note').innerHTML =
+          `"Triage check: Pulse is <span class="note-hl">${v[0]} bpm</span>, ` +
+          `systolic blood pressure is <span class="note-hl">${v[1]} mmHg</span>, ` +
+          `oral temperature reads <span class="note-hl">${v[2].toFixed(1)} °C</span>, ` +
+          `and oxygen saturation is <span class="note-hl">${v[3]}%</span>."`;
+
+        const disp = s1Shuffled ? [v[3], v[2], v[1], v[0]] : [...v];
+        document.getElementById('s1-vec').innerHTML = s1Meta.map((m, i) => {
+          const val = disp[i];
+          const fmt = Number.isInteger(val) ? val : val.toFixed(1);
+          const pct = Math.max(5, Math.min(100, ((val - m.min) / (m.max - m.min)) * 100));
+          const bad = s1Shuffled || m.isAlert(val);
+          const color = s1Shuffled ? '#e11d48' : (bad ? '#d97706' : '#0d9488');
+          return `
+            <div class="vector-row" style="${s1Shuffled ? 'background:#fff1f2; border-radius:6px;' : ''}">
+              <div class="vec-num" style="color:${s1Shuffled ? '#e11d48' : 'var(--text-primary)'}">${fmt}</div>
+              <div>
+                <div class="vec-idx">${m.label}</div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(0)}%; background:${color};"></div></div>
+              </div>
+              <div class="vec-tag" style="color:${color};">${s1Shuffled ? 'Scrambled' : (bad ? 'Check' : 'Normal')}</div>
+            </div>
+          `;
+        }).join('');
+
+        const alertEl = document.getElementById('s1-alert');
+        if (s1Shuffled) {
+          alertEl.innerHTML =
+            `<strong>Order Matters!</strong> Without fixed positions, the computer now reads ` +
+            `<strong>Temperature as ${v[1]} °C</strong> and <strong>Blood Pressure as ${v[2].toFixed(1)} mmHg</strong>.`;
+          alertEl.classList.add('show');
+        } else {
+          alertEl.classList.remove('show');
+        }
+        document.getElementById('s1-shuffle').disabled = s1Shuffled;
+        document.getElementById('s1-reset').disabled = !s1Shuffled;
+      }
+
+      Object.values(s1Els).forEach((el) => el.addEventListener('input', renderStep1));
+      document.getElementById('s1-shuffle').addEventListener('click', () => { s1Shuffled = true; renderStep1(); });
+      document.getElementById('s1-reset').addEventListener('click', () => { s1Shuffled = false; renderStep1(); });
+      renderStep1();
+
+      /* ======================================================================
+         STEP 2: Matrices
+         ====================================================================== */
+      let s2Count = 3;
+      let s2Sel = { type: 'row', idx: 0 };
+
+      function renderStep2() {
+        const list = wardData.slice(0, s2Count);
+        document.getElementById('s2-dim').textContent = `${s2Count} × 4`;
+        document.getElementById('s2-add').disabled = s2Count >= wardData.length;
+        document.getElementById('s2-reset').disabled = s2Count === 3;
+        if (s2Sel.type === 'row' && s2Sel.idx >= s2Count) s2Sel = { type: 'row', idx: 0 };
+
+        let html = '<thead><tr><th></th>';
+        vitalCols.forEach((c, ci) => {
+          const sel = s2Sel.type === 'col' && s2Sel.idx === ci ? 'selected' : '';
+          html += `<th class="clickable ${sel}" data-col="${ci}">${c}</th>`;
+        });
+        html += '</tr></thead><tbody>';
+
+        list.forEach((p, ri) => {
+          const rSel = s2Sel.type === 'row' && s2Sel.idx === ri ? 'selected' : '';
+          html += `<tr><th class="clickable ${rSel}" data-row="${ri}">${p.id}</th>`;
+          p.raw.forEach((v, ci) => {
+            const hl = (s2Sel.type === 'row' && s2Sel.idx === ri) || (s2Sel.type === 'col' && s2Sel.idx === ci);
+            html += `<td class="${hl ? 'hl-teal' : ''}">${ci === 2 ? v.toFixed(1) : v}</td>`;
+          });
+          html += '</tr>';
+        });
+        html += '</tbody>';
+
+        const tbl = document.getElementById('s2-table');
+        tbl.innerHTML = html;
+        tbl.querySelectorAll('[data-row]').forEach((el) =>
+          el.addEventListener('click', () => { s2Sel = { type: 'row', idx: +el.dataset.row }; renderStep2(); })
+        );
+        tbl.querySelectorAll('[data-col]').forEach((el) =>
+          el.addEventListener('click', () => { s2Sel = { type: 'col', idx: +el.dataset.col }; renderStep2(); })
+        );
+
+        const box = document.getElementById('s2-slice');
+        if (s2Sel.type === 'row') {
+          const p = list[s2Sel.idx];
+          box.innerHTML = `
+            <h4>Row Slice — ${p.id}: ${p.name}</h4>
+            <p style="margin:0;">One horizontal row extracts a single patient's complete vital vector.</p>
+            <div class="stat-pills">
+              <span class="stat-pill">HR: ${p.raw[0]} bpm</span>
+              <span class="stat-pill">BP: ${p.raw[1]} mmHg</span>
+              <span class="stat-pill">Temp: ${p.raw[2].toFixed(1)} °C</span>
+              <span class="stat-pill">SpO2: ${p.raw[3]}%</span>
+            </div>`;
+        } else {
+          const ci = s2Sel.idx;
+          const vals = list.map((p) => p.raw[ci]);
+          const min = Math.min(...vals), max = Math.max(...vals);
+          const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+          box.innerHTML = `
+            <h4>Column Slice — ${vitalFull[ci]}</h4>
+            <p style="margin:0;">One vertical column compares this vital across all ${s2Count} ward patients.</p>
+            <div class="stat-pills">
+              <span class="stat-pill">Min: ${ci === 2 ? min.toFixed(1) : min}</span>
+              <span class="stat-pill">Max: ${ci === 2 ? max.toFixed(1) : max}</span>
+              <span class="stat-pill">Ward Avg: ${avg.toFixed(1)}</span>
+            </div>`;
+        }
+      }
+
+      document.getElementById('s2-add').addEventListener('click', () => {
+        if (s2Count < wardData.length) { s2Count++; s2Sel = { type: 'row', idx: s2Count - 1 }; renderStep2(); }
+      });
+      document.getElementById('s2-reset').addEventListener('click', () => {
+        s2Count = 3; s2Sel = { type: 'row', idx: 0 }; renderStep2();
+      });
+      renderStep2();
+
+      /* ======================================================================
+         STEP 3: Scans as Matrices (8x8 Phantom)
+         ====================================================================== */
+      const basePhantom = [
+        [ 15,  15,  20,  25,  25,  20,  15,  15],
+        [ 15,  25,  85, 110, 110,  85,  25,  15],
+        [ 20,  85, 130, 145, 225, 130,  85,  20],
+        [ 25, 110, 145, 235, 245, 145, 110,  25],
+        [ 25, 110, 145, 150, 220, 145, 110,  25],
+        [ 20,  85, 130, 145, 145, 130,  85,  20],
+        [ 15,  25,  85, 110, 110,  85,  25,  15],
+        [ 15,  15,  20,  25,  25,  20,  15,  15]
+      ];
+      let s3Mat = basePhantom.map((r) => [...r]);
+      const clamp255 = (v) => Math.max(0, Math.min(255, Math.round(v)));
+
+      function renderStep3() {
+        const scanEl = document.getElementById('s3-scan');
+        const matEl = document.getElementById('s3-mat');
+        scanEl.innerHTML = '';
+        matEl.innerHTML = '';
+
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const val = s3Mat[r][c];
+            const px = document.createElement('div');
+            px.className = 'px-cell';
+            px.style.backgroundColor = `rgb(${val},${val},${val})`;
+
+            const num = document.createElement('div');
+            num.className = 'num-cell-8';
+            num.textContent = val;
+
+            const onEnter = () => {
+              const idx = r * 8 + c;
+              scanEl.children[idx].classList.add('active-cell');
+              matEl.children[idx].classList.add('active-cell');
+              document.getElementById('s3-insp').textContent =
+                `A[${r}, ${c}] = ${val}  (${val < 50 ? 'Background' : val > 200 ? 'Dense Nodule' : 'Soft Tissue'})`;
+            };
+            const onLeave = () => {
+              const idx = r * 8 + c;
+              scanEl.children[idx].classList.remove('active-cell');
+              matEl.children[idx].classList.remove('active-cell');
+            };
+            const onClick = () => {
+              s3Mat[r][c] = s3Mat[r][c] > 200 ? basePhantom[r][c] : 240;
+              renderStep3();
+            };
+
+            [px, num].forEach((el) => {
+              el.addEventListener('mouseenter', onEnter);
+              el.addEventListener('mouseleave', onLeave);
+              el.addEventListener('click', onClick);
+            });
+            scanEl.appendChild(px);
+            matEl.appendChild(num);
+          }
+        }
+      }
+
+      document.getElementById('s3-bright').addEventListener('click', () => { s3Mat = s3Mat.map((r) => r.map((v) => clamp255(v + 30))); renderStep3(); });
+      document.getElementById('s3-dark').addEventListener('click', () => { s3Mat = s3Mat.map((r) => r.map((v) => clamp255(v - 30))); renderStep3(); });
+      document.getElementById('s3-invert').addEventListener('click', () => { s3Mat = s3Mat.map((r) => r.map((v) => 255 - v)); renderStep3(); });
+      document.getElementById('s3-reset').addEventListener('click', () => { s3Mat = basePhantom.map((r) => [...r]); renderStep3(); });
+      renderStep3();
+
+      /* ======================================================================
+         STEP 4: Change & Scaling (A - B, cA)
+         ====================================================================== */
+      // Mode A-(i): Ward Progress (Day 7 - Day 1)
+      const day1 = [
+        [76, 122, 36.9, 98],
+        [96, 174, 37.0, 96],
+        [104, 116, 38.2, 95],
+        [114, 166, 37.2, 94]
+      ];
+      const day7 = [
+        [72, 118, 36.8, 99],
+        [84, 146, 36.9, 98],
+        [124, 108, 39.5, 91],
+        [98, 144, 37.0, 97]
+      ];
+
+      function buildVitalTable(elId, data, isDelta) {
+        let html = '<thead><tr><th></th><th>HR</th><th>BP</th><th>Temp</th><th>SpO2</th></tr></thead><tbody>';
+        data.forEach((row, ri) => {
+          html += `<tr><th>P${ri + 1}</th>`;
+          row.forEach((v, ci) => {
+            const fmt = ci === 2 ? (isDelta && v > 0 ? '+' : '') + v.toFixed(1) : (isDelta && v > 0 ? '+' : '') + v;
+            let cls = '';
+            if (isDelta) {
+              if (v === 0) cls = 'delta-neutral';
+              else if (ci === 3) cls = v > 0 ? 'delta-good' : 'delta-bad'; // SpO2: up is good
+              else cls = v < 0 ? 'delta-good' : 'delta-bad';               // HR, BP, Temp: down is good
+            }
+            html += `<td class="${cls}">${fmt}</td>`;
+          });
+          html += '</tr>';
+        });
+        html += '</tbody>';
+        document.getElementById(elId).innerHTML = html;
+      }
+
+      const diffData = day7.map((r, ri) => r.map((v, ci) => +(v - day1[ri][ci]).toFixed(1)));
+      buildVitalTable('s4-day7', day7, false);
+      buildVitalTable('s4-day1', day1, false);
+      buildVitalTable('s4-diff', diffData, true);
+
+      // Mode A-(ii): Angiography (Post - Pre)
+      const angioPre = [
+        [ 30,  40, 120, 140, 140, 120,  40,  30],
+        [ 35,  50, 115, 130, 130, 115,  50,  35],
+        [ 40,  60, 110, 125, 125, 110,  60,  40],
+        [ 40,  65, 110, 120, 120, 110,  65,  40],
+        [ 40,  65, 110, 120, 120, 110,  65,  40],
+        [ 40,  60, 110, 125, 125, 110,  60,  40],
+        [ 35,  50, 115, 130, 130, 115,  50,  35],
+        [ 30,  40, 120, 140, 140, 120,  40,  30]
+      ];
+      // Add a branching contrast-filled blood vessel (+110 intensity)
+      const vessel = [
+        [0,0,0,1,0,0,0,0],
+        [0,0,0,1,0,0,0,0],
+        [0,0,0,1,1,0,0,0],
+        [0,0,1,0,0,1,0,0],
+        [0,1,0,0,0,1,0,0],
+        [0,1,0,0,0,0,1,0],
+        [0,1,0,0,0,0,1,0],
+        [0,0,0,0,0,0,1,0]
+      ];
+      const angioPost = angioPre.map((r, ri) => r.map((v, ci) => clamp255(v + vessel[ri][ci] * 115)));
+      const angioDiff = angioPost.map((r, ri) => r.map((v, ci) => clamp255((v - angioPre[ri][ci]) * 2)));
+
+      function renderAngio() {
+        const ids = ['s4-angio-post', 's4-angio-pre', 's4-angio-res'];
+        const mats = [angioPost, angioPre, angioDiff];
+        ids.forEach((id, mi) => {
+          const el = document.getElementById(id);
+          el.innerHTML = '';
+          for (let r = 0; r < 8; r++) {
+            for (let c = 0; c < 8; c++) {
+              const px = document.createElement('div');
+              px.className = 'px-cell';
+              const v = mats[mi][r][c];
+              px.style.backgroundColor = `rgb(${v},${v},${v})`;
+              px.addEventListener('mouseenter', () => {
+                const idx = r * 8 + c;
+                ids.forEach((oid) => document.getElementById(oid).children[idx].classList.add('active-cell'));
+                const pVal = angioPost[r][c], bVal = angioPre[r][c];
+                document.getElementById('s4-angio-insp').textContent =
+                  `Pixel [${r}, ${c}]:  Post (${pVal}) − Pre (${bVal}) = ${pVal - bVal}  ${pVal - bVal > 0 ? '← Contrast Vessel!' : '(Background cancelled)'}`;
+              });
+              px.addEventListener('mouseleave', () => {
+                const idx = r * 8 + c;
+                ids.forEach((oid) => document.getElementById(oid).children[idx].classList.remove('active-cell'));
+              });
+              el.appendChild(px);
+            }
+          }
+        });
+      }
+      renderAngio();
+
+      document.getElementById('s4-sub-ward').addEventListener('click', (e) => {
+        document.getElementById('s4-ward-view').style.display = 'block';
+        document.getElementById('s4-angio-view').style.display = 'none';
+        e.target.classList.add('btn-blue');
+        document.getElementById('s4-sub-angio').classList.remove('btn-blue');
+      });
+      document.getElementById('s4-sub-angio').addEventListener('click', (e) => {
+        document.getElementById('s4-ward-view').style.display = 'none';
+        document.getElementById('s4-angio-view').style.display = 'block';
+        e.target.classList.add('btn-blue');
+        document.getElementById('s4-sub-ward').classList.remove('btn-blue');
+      });
+
+      // Mode B: Scalar Multiply (Unit Conversion)
+      const glucRaw = [
+        [94,  112, 102],
+        [148, 186, 162],
+        [210, 245, 228],
+        [88,  104,  96]
+      ];
+      let isMmol = false;
+
+      function renderStep4Scale() {
+        const c = isMmol ? 0.0555 : 1.0;
+        document.getElementById('s4-scalar-sym').textContent = isMmol ? '0.0555 ×' : '1.0 ×';
+        document.getElementById('s4-gluc-res-title').textContent = isMmol ? 'Result (mmol/L)' : 'Result (mg/dL)';
+        document.getElementById('s4-convert-btn').textContent = isMmol
+          ? 'Reset to mg/dL (c = 1.0)'
+          : 'Multiply by c = 0.0555 (mg/dL → mmol/L)';
+
+        const makeGlucTable = (elId, mult, hl) => {
+          let html = '<thead><tr><th></th><th>Morning</th><th>Noon</th><th>Evening</th></tr></thead><tbody>';
+          glucRaw.forEach((row, ri) => {
+            html += `<tr><th>P${ri + 1}</th>`;
+            row.forEach((v) => {
+              const val = mult === 1 ? v : (v * mult).toFixed(1);
+              html += `<td class="${hl ? 'hl-blue' : ''}">${val}</td>`;
+            });
+            html += '</tr>';
+          });
+          html += '</tbody>';
+          document.getElementById(elId).innerHTML = html;
+        };
+
+        makeGlucTable('s4-gluc-raw', 1, false);
+        makeGlucTable('s4-gluc-res', c, isMmol);
+
+        document.getElementById('s4-scale-formula').textContent = isMmol
+          ? 'Formula: Result = 0.0555 × A  (Every single cell in the 4×3 matrix is scaled simultaneously to mmol/L.)'
+          : 'Formula: Result = 1.0 × A  (Click the button above to convert all 12 readings to international mmol/L units at once.)';
+      }
+
+      document.getElementById('s4-convert-btn').addEventListener('click', () => {
+        isMmol = !isMmol;
+        renderStep4Scale();
+      });
+      renderStep4Scale();
+
+      /* ======================================================================
+         STEP 5: Masking & Transpose (A ⊙ M, Aᵀ)
+         ====================================================================== */
+      // Mode A: Element-wise Mask
+      let s5Mask = Array.from({ length: 8 }, () => Array(8).fill(0));
+      const tumorROI = [
+        [2, 4], [3, 3], [3, 4], [4, 4]
+      ];
+      tumorROI.forEach(([r, c]) => { s5Mask[r][c] = 1; });
+
+      function renderStep5Mask() {
+        const scanEl = document.getElementById('s5-scan');
+        const maskEl = document.getElementById('s5-mask');
+        const outEl = document.getElementById('s5-out');
+        scanEl.innerHTML = '';
+        maskEl.innerHTML = '';
+        outEl.innerHTML = '';
+
+        let count = 0, sum = 0;
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const a = basePhantom[r][c];
+            const m = s5Mask[r][c];
+            const prod = a * m;
+            if (m === 1) { count++; sum += a; }
+
+            const pxA = document.createElement('div');
+            pxA.className = 'px-cell';
+            pxA.style.backgroundColor = `rgb(${a},${a},${a})`;
+            scanEl.appendChild(pxA);
+
+            const cellM = document.createElement('div');
+            cellM.className = 'num-cell-8 ' + (m ? 'mask-cell-1' : 'mask-cell-0');
+            cellM.textContent = m;
+            cellM.addEventListener('click', () => {
+              s5Mask[r][c] = s5Mask[r][c] ? 0 : 1;
+              renderStep5Mask();
+            });
+            maskEl.appendChild(cellM);
+
+            const pxOut = document.createElement('div');
+            pxOut.className = 'px-cell';
+            pxOut.style.backgroundColor = `rgb(${prod},${prod},${prod})`;
+            outEl.appendChild(pxOut);
+          }
+        }
+
+        document.getElementById('s5-stat-count').textContent = `Masked Pixels: ${count}`;
+        document.getElementById('s5-stat-mean').textContent =
+          `Mean ROI Intensity: ${count > 0 ? (sum / count).toFixed(1) : '0.0'}`;
+      }
+
+      document.getElementById('s5-roi-preset').addEventListener('click', () => {
+        s5Mask = Array.from({ length: 8 }, () => Array(8).fill(0));
+        tumorROI.forEach(([r, c]) => { s5Mask[r][c] = 1; });
+        renderStep5Mask();
+      });
+      document.getElementById('s5-roi-clear').addEventListener('click', () => {
+        s5Mask = Array.from({ length: 8 }, () => Array(8).fill(0));
+        renderStep5Mask();
+      });
+      renderStep5Mask();
+
+      // Mode B: Transpose
+      let isTransposed = false;
+
+      function renderStep5Trans() {
+        document.getElementById('s5-trans-label').textContent = isTransposed
+          ? 'Transposed View: Vitals × Patients'
+          : 'Original View: Patients × Vitals';
+        document.getElementById('s5-trans-dim').textContent = isTransposed ? '4 × 5' : '5 × 4';
+        document.getElementById('s5-trans-sym').innerHTML = isTransposed ? 'A<sup>T</sup> =' : 'A =';
+        document.getElementById('s5-trans-btn').innerHTML = isTransposed
+          ? 'Revert to Original (A<sup>T</sup> &rarr; A)'
+          : 'Transpose (A &rarr; A<sup>T</sup>)';
+
+        let html = '';
+        if (!isTransposed) {
+          html = '<thead><tr><th></th>' + vitalCols.map((c) => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+          wardData.forEach((p, ri) => {
+            html += `<tr><th style="${ri === 1 ? 'color:var(--blue-dark);' : ''}">${p.id}</th>`;
+            p.raw.forEach((v, ci) => {
+              html += `<td class="${ri === 1 ? 'hl-blue' : ''}">${ci === 2 ? v.toFixed(1) : v}</td>`;
+            });
+            html += '</tr>';
+          });
+          html += '</tbody>';
+        } else {
+          html = '<thead><tr><th></th>' + wardData.map((p, ri) =>
+            `<th style="${ri === 1 ? 'color:var(--blue-dark);' : ''}">${p.id}</th>`
+          ).join('') + '</tr></thead><tbody>';
+          vitalCols.forEach((c, ci) => {
+            html += `<tr><th>${c}</th>`;
+            wardData.forEach((p, ri) => {
+              const v = p.raw[ci];
+              html += `<td class="${ri === 1 ? 'hl-blue' : ''}">${ci === 2 ? v.toFixed(1) : v}</td>`;
+            });
+            html += '</tr>';
+          });
+          html += '</tbody>';
+        }
+        document.getElementById('s5-trans-table').innerHTML = html;
+      }
+
+      document.getElementById('s5-trans-btn').addEventListener('click', () => {
+        isTransposed = !isTransposed;
+        renderStep5Trans();
+      });
+      renderStep5Trans();
+
+      /* ======================================================================
+         STEP 6: Matrix Multiply (Aw, AB, AAᵀ)
+         ====================================================================== */
+      // Mode A: Single Triage (A · w)
+      const awPresets = {
+        general: [0.25, 0.25, 0.25, 0.25],
+        sepsis:  [0.35, 0.05, 0.45, 0.15],
+        cardiac: [0.40, 0.50, 0.05, 0.05]
+      };
+      let awKey = 'general';
+      let awComputed = false;
+
+      function renderStep6AW() {
+        // Matrix A (5x4 severity 0-10)
+        let hA = '<thead><tr><th></th>' + vitalCols.map((c) => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+        wardData.forEach((p) => {
+          hA += `<tr><th>${p.id}</th>` + p.sev.map((v) => `<td>${v.toFixed(1)}</td>`).join('') + '</tr>';
+        });
+        document.getElementById('s6-aw-A').innerHTML = hA + '</tbody>';
+
+        // Vector w (4x1)
+        const w = awPresets[awKey];
+        let hw = '<tbody>';
+        w.forEach((val, i) => {
+          hw += `<tr><th>${vitalCols[i]}</th><td class="hl-blue">${val.toFixed(2)}</td></tr>`;
+        });
+        document.getElementById('s6-aw-w').innerHTML = hw + '</tbody>';
+
+        // Result (5x1)
+        let ho = '<tbody>';
+        wardData.forEach((p) => {
+          if (!awComputed) {
+            ho += `<tr><th>${p.id}</th><td style="color:var(--text-muted);">—</td></tr>`;
+          } else {
+            const sc = p.sev.reduce((s, v, i) => s + v * w[i], 0) * 10;
+            const tag = sc >= 55 ? '<span class="status-tag tag-priority">Priority</span>'
+                      : sc >= 35 ? '<span class="status-tag tag-monitor">Monitor</span>'
+                      : '<span class="status-tag tag-stable">Stable</span>';
+            ho += `<tr><th>${p.id}</th><td style="min-width:110px;">${sc.toFixed(1)} &nbsp;${tag}</td></tr>`;
+          }
+        });
+        document.getElementById('s6-aw-out').innerHTML = ho + '</tbody>';
+      }
+
+      document.querySelectorAll('#s6-aw-presets .preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          awKey = btn.dataset.p;
+          document.querySelectorAll('#s6-aw-presets .preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderStep6AW();
+        });
+      });
+      document.getElementById('s6-aw-run').addEventListener('click', () => {
+        awComputed = true;
+        renderStep6AW();
+      });
+      renderStep6AW();
+
+      // Mode B: Multi-Risk Dashboard (A · B)
+      const riskCols = ['Sepsis', 'Cardiac', 'Renal'];
+      const B_mat = [
+        [0.35, 0.40, 0.15], // HR
+        [0.05, 0.50, 0.55], // BP
+        [0.45, 0.05, 0.20], // Temp
+        [0.15, 0.05, 0.10]  // SpO2
+      ];
+      let abSel = { r: 2, c: 0 }; // Default highlight P3 × Sepsis
+
+      function renderStep6AB() {
+        // Table A
+        let hA = '<thead><tr><th></th>' + vitalCols.map((c) => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+        wardData.forEach((p, ri) => {
+          hA += `<tr><th>${p.id}</th>`;
+          p.sev.forEach((v) => {
+            hA += `<td class="${ri === abSel.r ? 'hl-blue' : ''}">${v.toFixed(1)}</td>`;
+          });
+          hA += '</tr>';
+        });
+        document.getElementById('s6-ab-A').innerHTML = hA + '</tbody>';
+
+        // Table B
+        let hB = '<thead><tr><th></th>' + riskCols.map((c) => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+        B_mat.forEach((row, ri) => {
+          hB += `<tr><th>${vitalCols[ri]}</th>`;
+          row.forEach((v, ci) => {
+            hB += `<td class="${ci === abSel.c ? 'hl-teal' : ''}">${v.toFixed(2)}</td>`;
+          });
+          hB += '</tr>';
+        });
+        document.getElementById('s6-ab-B').innerHTML = hB + '</tbody>';
+
+        // Table C = A · B
+        let hC = '<thead><tr><th></th>' + riskCols.map((c) => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+        wardData.forEach((p, ri) => {
+          hC += `<tr><th>${p.id}</th>`;
+          riskCols.forEach((_, ci) => {
+            const val = p.sev.reduce((s, v, k) => s + v * B_mat[k][ci], 0) * 10;
+            const active = ri === abSel.r && ci === abSel.c;
+            hC += `<td class="${active ? 'hl-blue' : ''}" style="cursor:pointer;" data-r="${ri}" data-c="${ci}">${val.toFixed(1)}</td>`;
+          });
+          hC += '</tr>';
+        });
+        const tblC = document.getElementById('s6-ab-C');
+        tblC.innerHTML = hC + '</tbody>';
+
+        tblC.querySelectorAll('td[data-r]').forEach((td) => {
+          const selectCell = () => { abSel = { r: +td.dataset.r, c: +td.dataset.c }; renderStep6AB(); };
+          td.addEventListener('mouseenter', selectCell);
+          td.addEventListener('click', selectCell);
+        });
+
+        // Formula breakdown
+        const p = wardData[abSel.r];
+        const terms = p.sev.map((v, k) => `(${v.toFixed(1)} × ${B_mat[k][abSel.c].toFixed(2)})`).join(' + ');
+        const score = p.sev.reduce((s, v, k) => s + v * B_mat[k][abSel.c], 0) * 10;
+        document.getElementById('s6-ab-formula').innerHTML =
+          `<strong>${p.id} (${p.name}) &middot; ${riskCols[abSel.c]} Risk:</strong> [${terms}] &times; 10 = <strong>${score.toFixed(1)}</strong>`;
+      }
+      renderStep6AB();
+
+      // Mode C: Patient Similarity (A · Aᵀ)
+      const normRows = wardData.map((p) => {
+        const mag = Math.hypot(...p.sev);
+        return p.sev.map((v) => v / mag);
+      });
+      let aatSel = { r: 1, c: 3 }; // Default highlight P2 vs P4 (both cardiac/hypertensive)
+
+      function renderStep6AAT() {
+        let html = '<thead><tr><th></th>' + wardData.map((p) => `<th>${p.id}</th>`).join('') + '</tr></thead><tbody>';
+        wardData.forEach((p1, ri) => {
+          html += `<tr><th>${p1.id}</th>`;
+          wardData.forEach((p2, ci) => {
+            const sim = normRows[ri].reduce((s, v, k) => s + v * normRows[ci][k], 0);
+            const alpha = (0.08 + sim * 0.42).toFixed(2);
+            const sel = ri === aatSel.r && ci === aatSel.c ? 'selected' : '';
+            html += `<td class="sim-cell ${sel}" data-r="${ri}" data-c="${ci}" style="background:rgba(13,148,136,${alpha});">${sim.toFixed(2)}</td>`;
+          });
+          html += '</tr>';
+        });
+        const tbl = document.getElementById('s6-aat-table');
+        tbl.innerHTML = html + '</tbody>';
+
+        tbl.querySelectorAll('.sim-cell').forEach((td) => {
+          td.addEventListener('click', () => {
+            aatSel = { r: +td.dataset.r, c: +td.dataset.c };
+            renderStep6AAT();
+          });
+        });
+
+        const p1 = wardData[aatSel.r], p2 = wardData[aatSel.c];
+        const sim = normRows[aatSel.r].reduce((s, v, k) => s + v * normRows[aatSel.c][k], 0);
+        const desc = aatSel.r === aatSel.c
+          ? 'Comparing a patient with themselves always yields 1.00 (perfect similarity).'
+          : sim >= 0.90
+            ? 'Very high similarity — these two patients share nearly identical clinical patterns.'
+            : sim >= 0.70
+              ? 'Moderate similarity — some overlapping vital elevations, but distinct drivers.'
+              : 'Low similarity — these two patients present with very different clinical profiles.';
+
+        document.getElementById('s6-aat-info').innerHTML = `
+          <h4>${p1.id} (${p1.name}) &harr; ${p2.id} (${p2.name}) &nbsp;|&nbsp; Similarity = ${sim.toFixed(2)}</h4>
+          <p style="margin:0;">${desc}</p>
+        `;
+      }
+      renderStep6AAT();
+    })();
+  </script>
+</body>
+</html>
